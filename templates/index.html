@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkyCast | Weather Forecast</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fb;
+            color: #172554;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #e8edf5;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            background: #2563eb;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .logo h1 {
+            font-size: 21px;
+            font-weight: 800;
+            color: #172554;
+        }
+
+        .logo span {
+            color: #2563eb;
+        }
+
+        .header-badge {
+            background: #ecfdf5;
+            color: #059669;
+            padding: 9px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 25px;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading h2 {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* LOCATION */
+
+        .location-card {
+            background: white;
+            border: 1px solid #e8edf5;
+            padding: 18px 22px;
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .location-info {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .location-icon {
+            width: 42px;
+            height: 42px;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .location-info h3 {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .location-info p {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .live-status {
+            color: #059669;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* SECTION TITLE */
+
+        .section-title {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        /* WEATHER GRID */
+
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 35px;
+        }
+
+        .weather-card {
+            background: white;
+            border: 1px solid #e8edf5;
+            border-radius: 15px;
+            padding: 23px 18px;
+            transition: 0.25s;
+        }
+
+        .weather-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+        }
+
+        .weather-icon {
+            width: 43px;
+            height: 43px;
+            background: #eff6ff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .weather-card p {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .weather-card h3 {
+            font-size: 25px;
+            font-weight: 800;
+            color: #172554;
+        }
+
+        /* TOMORROW FORECAST */
+
+        .forecast-card {
+            background: linear-gradient(120deg, #1d4ed8, #2563eb, #3b82f6);
+            color: white;
+            border-radius: 20px;
+            padding: 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.18);
+            margin-bottom: 25px;
+        }
+
+        .forecast-left p {
+            color: #dbeafe;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .forecast-left h2 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .forecast-condition {
+            font-size: 16px;
+            font-weight: 600;
+            color: #dbeafe;
+        }
+
+        .forecast-right {
+            text-align: right;
+        }
+
+        .forecast-temperature {
+            font-size: 58px;
+            font-weight: 800;
+            letter-spacing: -3px;
+        }
+
+        .forecast-label {
+            color: #dbeafe;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .forecast-icon {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        /* CONFIDENCE */
+
+        .confidence-card {
+            background: white;
+            border: 1px solid #e8edf5;
+            border-radius: 15px;
+            padding: 22px;
+            margin-bottom: 30px;
+        }
+
+        .confidence-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .confidence-top h3 {
+            font-size: 14px;
+        }
+
+        .confidence-top span {
+            color: #2563eb;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .progress {
+            height: 9px;
+            width: 100%;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2563eb, #60a5fa);
+            border-radius: 20px;
+            transition: width 1s ease;
+        }
+
+        .confidence-note {
+            color: #94a3b8;
+            font-size: 11px;
+            margin-top: 12px;
+        }
+
+        /* STATUS AND ERROR */
+
+        .status {
+            background: white;
+            border: 1px solid #e8edf5;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            color: #2563eb;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .error {
+            background: #fef2f2;
+            color: #b91c1c;
+            padding: 17px;
+            border-radius: 12px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        /* BUTTON */
+
+        .refresh-btn {
+            display: block;
+            margin: 25px auto;
+            padding: 13px 25px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .refresh-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+            font-size: 12px;
+            border-top: 1px solid #e8edf5;
+            margin-top: 45px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 800px) {
+
+            .weather-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .container {
+                margin-top: 30px;
+            }
+
+        }
+
+        @media(max-width: 500px) {
+
+            header {
+                padding: 17px 5%;
+            }
+
+            .logo h1 {
+                font-size: 17px;
+            }
+
+            .header-badge {
+                font-size: 10px;
+                padding: 8px;
+            }
+
+            .page-heading h2 {
+                font-size: 24px;
+            }
+
+            .weather-grid {
+                gap: 11px;
+            }
+
+            .weather-card {
+                padding: 17px 13px;
+            }
+
+            .weather-card h3 {
+                font-size: 21px;
+            }
+
+            .forecast-card {
+                padding: 25px 20px;
+            }
+
+            .forecast-temperature {
+                font-size: 43px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+
+            <div class="logo-icon">☀</div>
+
+            <h1>Sky<span>Cast</span></h1>
+
+        </div>
+
+        <div class="header-badge">
+            ● ML POWERED
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="container">
+
+        <div class="page-heading">
+
+            <h2>Weather Dashboard</h2>
+
+            <p>
+                Real-time weather information and machine learning
+                based predictions for your location.
+            </p>
+
+        </div>
+
+
+        <!-- LOCATION -->
+
+        <div class="location-card">
+
+            <div class="location-info">
+
+                <div class="location-icon">📍</div>
+
+                <div>
+
+                    <h3 id="location">Detecting Location...</h3>
+
+                    <p>Automatically detected location</p>
+
+                </div>
+
+            </div>
+
+            <div class="live-status">
+                ● LIVE
+            </div>
+
+        </div>
+
+
+        <!-- LOADING -->
+
+        <div id="status" class="status">
+            Detecting your location...
+        </div>
+
+
+        <!-- ERROR -->
+
+        <div id="error" class="error" hidden></div>
+
+
+        <!-- WEATHER CONTENT -->
+
+        <div id="weather-content" hidden>
+
+
+            <!-- TODAY'S WEATHER -->
+
+            <h2 class="section-title">
+                Today's Weather
+            </h2>
+
+
+            <div class="weather-grid">
+
+                <div class="weather-card">
+
+                    <div class="weather-icon">🌡️</div>
+
+                    <p>Temperature</p>
+
+                    <h3 id="current-temp">--</h3>
+
+                </div>
+
+
+                <div class="weather-card">
+
+                    <div class="weather-icon">💧</div>
+
+                    <p>Humidity</p>
+
+                    <h3 id="humidity">--</h3>
+
+                </div>
+
+
+                <div class="weather-card">
+
+                    <div class="weather-icon">💨</div>
+
+                    <p>Wind Speed</p>
+
+                    <h3 id="wind">--</h3>
+
+                </div>
+
+
+                <div class="weather-card">
+
+                    <div class="weather-icon">☁️</div>
+
+                    <p>Cloud Cover</p>
+
+                    <h3 id="cloud">--</h3>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOMORROW'S FORECAST -->
+
+            <h2 class="section-title">
+                Tomorrow's Forecast
+            </h2>
+
+
+            <div class="forecast-card">
+
+                <div class="forecast-left">
+
+                    <p id="forecast-date">Tomorrow</p>
+
+                    <h2>Weather Prediction</h2>
+
+                    <div class="forecast-condition" id="condition">
+                        --
+                    </div>
+
+                </div>
+
+
+                <div class="forecast-right">
+
+                    <div class="forecast-icon" id="forecast-icon">
+                        🌤️
+                    </div>
+
+                    <div class="forecast-temperature" id="tomorrow-temp">
+                        --°
+                    </div>
+
+                    <div class="forecast-label">
+                        Maximum Temperature
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MODEL PROBABILITY -->
+
+            <div class="confidence-card">
+
+                <div class="confidence-top">
+
+                    <h3>Model Probability</h3>
+
+                    <span id="confidence">--%</span>
+
+                </div>
+
+                <div class="progress">
+
+                    <div class="progress-fill" id="confidence-bar"></div>
+
+                </div>
+
+                <p class="confidence-note">
+                    Classification model probability. This is not necessarily
+                    a calibrated measure of forecast reliability.
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- REFRESH -->
+
+        <button class="refresh-btn" onclick="getLocation()">
+            ↻ Refresh Weather
+        </button>
+
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        SkyCast Weather Forecasting Project
+
+        <br><br>
+
+        Developed using Python, Flask, Scikit-learn and Open-Meteo.
+
+        <br>
+
+        Predictions are educational estimates, not official weather forecasts.
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+
+        function showError(message) {
+
+            document.getElementById("status").hidden = true;
+
+            const error = document.getElementById("error");
+
+            error.textContent = message;
+
+            error.hidden = false;
+
+        }
+
+
+        function getWeatherIcon(condition) {
+
+            const weather = condition.toLowerCase();
+
+            if (weather.includes("clear")) {
+                return "☀️";
+            }
+
+            if (weather.includes("cloud")) {
+                return "☁️";
+            }
+
+            if (weather.includes("rain")) {
+                return "🌧️";
+            }
+
+            if (weather.includes("fog")) {
+                return "🌫️";
+            }
+
+            if (weather.includes("snow")) {
+                return "❄️";
+            }
+
+            if (weather.includes("thunder")) {
+                return "⛈️";
+            }
+
+            return "🌤️";
+
+        }
+
+
+        async function getWeather(latitude, longitude) {
+
+            try {
+
+                document.getElementById("status").hidden = false;
+
+                document.getElementById("status").textContent =
+                    "Fetching weather information...";
+
+                document.getElementById("error").hidden = true;
+
+                document.getElementById("weather-content").hidden = true;
+
+
+                const response = await fetch(
+                    `/api/predict?lat=${latitude}&lon=${longitude}`
+                );
+
+                const data = await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        data.error || "Unable to fetch weather."
+                    );
+
+                }
+
+
+                // TODAY'S WEATHER
+
+                document.getElementById("current-temp").textContent =
+                    data.current_weather.temperature + " °C";
+
+                document.getElementById("humidity").textContent =
+                    data.current_weather.humidity + " %";
+
+                document.getElementById("wind").textContent =
+                    data.current_weather.wind_speed + " km/h";
+
+                document.getElementById("cloud").textContent =
+                    data.current_weather.cloud_cover + " %";
+
+
+                // LOCATION
+
+                document.getElementById("location").textContent =
+                    "Lat: " + latitude.toFixed(2) +
+                    " | Lon: " + longitude.toFixed(2);
+
+
+                // TOMORROW'S PREDICTION
+
+                document.getElementById("tomorrow-temp").textContent =
+                    data.prediction.temperature + "°C";
+
+                document.getElementById("condition").textContent =
+                    data.prediction.condition;
+
+                document.getElementById("forecast-icon").textContent =
+                    getWeatherIcon(data.prediction.condition);
+
+
+                // MODEL PROBABILITY
+
+                document.getElementById("confidence").textContent =
+                    data.prediction.confidence + "%";
+
+                document.getElementById("confidence-bar").style.width =
+                    Math.min(100, Math.max(0, data.prediction.confidence)) + "%";
+
+
+                // FORECAST DATE
+
+                const date = new Date(data.date + "T12:00:00");
+
+                date.setDate(date.getDate() + 1);
+
+                document.getElementById("forecast-date").textContent =
+                    date.toLocaleDateString("en-IN", {
+                        weekday: "long",
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric"
+                    });
+
+
+                // SHOW CONTENT
+
+                document.getElementById("status").hidden = true;
+
+                document.getElementById("weather-content").hidden = false;
+
+
+            }
+
+            catch (error) {
+
+                showError(error.message);
+
+            }
+
+        }
+
+
+
+        function getLocation() {
+
+            document.getElementById("error").hidden = true;
+
+            document.getElementById("weather-content").hidden = true;
+
+            document.getElementById("status").hidden = false;
+
+            document.getElementById("status").textContent =
+                "Detecting your location...";
+
+
+            if (!navigator.geolocation) {
+
+                showError(
+                    "Your browser does not support location detection."
+                );
+
+                return;
+
+            }
+
+
+            navigator.geolocation.getCurrentPosition(
+
+                function(position) {
+
+                    const latitude = position.coords.latitude;
+
+                    const longitude = position.coords.longitude;
+
+                    getWeather(latitude, longitude);
+
+                },
+
+
+                function(error) {
+
+                    if (error.code === 1) {
+
+                        showError(
+                            "Location permission denied. Please allow location access."
+                        );
+
+                    }
+
+                    else {
+
+                        showError(
+                            "Unable to detect your location. Please try again."
+                        );
+
+                    }
+
+                },
+
+
+                {
+                    enableHighAccuracy: false,
+                    timeout: 15000,
+                    maximumAge: 300000
+                }
+
+            );
+
+        }
+
+
+        // AUTOMATIC LOCATION DETECTION
+
+        window.onload = getLocation;
+
+
+    </script>
+
+
+</body>
+
+</html>
